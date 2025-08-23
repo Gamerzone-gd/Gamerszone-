@@ -1,0 +1,243 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MLBB Diamonds Top‑Up</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root { --ring: 0 0% 100%; }
+    html, body { font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol'; }
+    .option-card[aria-checked="true"] { outline: 2px solid rgb(59 130 246); box-shadow: 0 0 0 4px rgb(59 130 246 / 0.15); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+      <a href="/" class="flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-7 h-7 text-blue-600"><path d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 14.59l-3.3-3.3a1 1 0 011.42-1.42l1.59 1.59 3.59-3.59a1 1 0 111.42 1.42L13 16.59z"/></svg>
+        <span class="font-semibold text-lg">TopUp Demo</span>
+      </a>
+      <nav class="text-sm text-slate-600">
+        <a href="index.html" class="hover:text-slate-900">Home</a>
+        <span class="mx-2">·</span>
+        <span class="text-slate-400">MLBB Diamonds</span>
+      </nav>
+    </div>
+  </header>  <!-- Main -->  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-8">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Left: Game & User Details -->
+      <section class="lg:col-span-2">
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200">
+          <div class="p-6 border-b border-slate-200">
+            <h1 class="text-2xl font-bold tracking-tight">Mobile Legends: Bang Bang – Diamonds Top‑Up</h1>
+            <p class="text-sm text-slate-600 mt-1">Enter your Player ID, choose a diamond pack, and proceed to checkout. This is a front‑end demo only—no real payments are processed.</p>
+          </div><div class="p-6 space-y-6">
+        <!-- Player Info -->
+        <div>
+          <h2 class="text-lg font-semibold mb-3">Player Details</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div>
+              <label for="playerId" class="block text-sm font-medium text-slate-700">Player ID <span class="text-red-600">*</span></label>
+              <input id="playerId" name="playerId" type="text" inputmode="numeric" placeholder="e.g., 123456789" class="mt-1 w-full rounded-xl border-slate-300 focus:border-blue-500 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label for="serverId" class="block text-sm font-medium text-slate-700">Server (Zone) <span class="text-red-600">*</span></label>
+              <input id="serverId" name="serverId" type="text" inputmode="numeric" placeholder="e.g., 1234" class="mt-1 w-full rounded-xl border-slate-300 focus:border-blue-500 focus:ring-blue-500" />
+            </div>
+            <div>
+              <label for="contact" class="block text-sm font-medium text-slate-700">Email or Phone (for receipt)</label>
+              <input id="contact" name="contact" type="text" placeholder="e.g., your@email.com" class="mt-1 w-full rounded-xl border-slate-300 focus:border-blue-500 focus:ring-blue-500" />
+            </div>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Find your <strong>Player ID</strong> under your in‑game profile (tap avatar → Profile → Info). Format is <code>ID(XXXXXXXXX) Zone(XXXX)</code>.</p>
+        </div>
+
+        <!-- Denominations -->
+        <div>
+          <h2 class="text-lg font-semibold mb-3">Choose Diamond Pack</h2>
+          <div id="packs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3"></div>
+          <p class="text-xs text-slate-500 mt-2">Prices shown in <strong>₹ INR</strong>. Adjust the packs/prices in the script below to match your needs.</p>
+        </div>
+
+        <!-- Payment Methods (placeholder) -->
+        <div>
+          <h2 class="text-lg font-semibold mb-3">Payment Method</h2>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="payments">
+            <button type="button" data-method="upi" class="payment-btn rounded-2xl border border-slate-300 px-4 py-3 text-left hover:border-blue-500 focus:outline-none">UPI</button>
+            <button type="button" data-method="card" class="payment-btn rounded-2xl border border-slate-300 px-4 py-3 text-left hover:border-blue-500">Debit/Credit Card</button>
+            <button type="button" data-method="wallet" class="payment-btn rounded-2xl border border-slate-300 px-4 py-3 text-left hover:border-blue-500">Wallet</button>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">This is a demo. Hook these buttons to a real payment gateway only if you are authorized and compliant.</p>
+        </div>
+
+        <!-- Summary -->
+        <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-sm text-slate-600">Selected Pack</span>
+            <span id="summaryPack" class="font-medium">—</span>
+          </div>
+          <div class="flex items-center justify-between">
+            <span class="text-sm text-slate-600">Total</span>
+            <span id="summaryTotal" class="text-xl font-semibold">₹0</span>
+          </div>
+        </div>
+
+        <!-- CTA -->
+        <div class="flex items-center gap-3">
+          <button id="checkoutBtn" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-2xl bg-blue-600 text-white font-medium hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M7 4h10l1 2h4v2h-2l-2.2 9.2A3 3 0 0114 20H9a3 3 0 01-2.94-2.42L4.18 8H2V6h3l1-2zM9 18h5a1 1 0 00.98-.8L16.7 10H7.3l1.02 5.2A1 1 0 009 18z"/></svg>
+            Proceed to Checkout
+          </button>
+          <p class="text-xs text-slate-500">By continuing, you agree to the demo terms.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Right: Help & FAQ -->
+  <aside class="space-y-6">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+      <h3 class="font-semibold mb-2">How to use</h3>
+      <ol class="list-decimal list-inside text-sm text-slate-700 space-y-1">
+        <li>Enter your <strong>Player ID</strong> and <strong>Server</strong>.</li>
+        <li>Select a <strong>Diamond Pack</strong>.</li>
+        <li>Choose a <strong>Payment Method</strong> (demo only).</li>
+        <li>Click <strong>Proceed to Checkout</strong> to see validation.</li>
+      </ol>
+    </div>
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-6">
+      <h3 class="font-semibold mb-2">Disclaimer</h3>
+      <p class="text-sm text-slate-700">This page is for educational purposes. Do not impersonate Codashop or Mobile Legends. Only sell top‑ups if you are authorized by the game publisher and comply with local laws and payment rules.</p>
+    </div>
+  </aside>
+</div>
+
+  </main>  <!-- Toast -->  <div id="toast" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="bg-slate-900 text-white px-4 py-3 rounded-xl shadow-lg text-sm" id="toastMsg">Message</div>
+  </div>  <script>
+    // === Configuration: edit packs & prices here ===
+    const PACKS = [
+      { id: 'd14', name: '5💎 Diamonds', amount: 14, price: 49 },
+      { id: 'd42', name: '42 Diamonds', amount: 42, price: 139 },
+      { id: 'd70', name: '70 Diamonds', amount: 70, price: 219 },
+      { id: 'd86', name: '86 Diamonds', amount: 86, price: 259 },
+      { id: 'd172', name: '172 Diamonds', amount: 172, price: 499 },
+      { id: 'd257', name: '257 Diamonds', amount: 257, price: 719 },
+      { id: 'd344', name: '344 Diamonds', amount: 344, price: 949 },
+      { id: 'd514', name: '514 Diamonds', amount: 514, price: 1399 },
+      { id: 'd706', name: '706 Diamonds', amount: 706, price: 1899 },
+      { id: 'd878', name: '878 Diamonds', amount: 878, price: 2299 },
+      { id: 'd1000', name: '1000 Diamonds', amount: 1000, price: 2599 },
+      { id: 'd1412', name: '1412 Diamonds', amount: 1412, price: 3499 }
+    ];
+
+    let selectedPack = null;
+    let selectedPayment = null;
+
+    function formatINR(n) { return new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(n); }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      const m = document.getElementById('toastMsg');
+      m.textContent = msg;
+      t.classList.remove('hidden');
+      setTimeout(() => t.classList.add('hidden'), 2200);
+    }
+
+    function renderPacks() {
+      const wrap = document.getElementById('packs');
+      wrap.innerHTML = '';
+      PACKS.forEach(p => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-card w-full rounded-2xl border border-slate-300 p-4 text-left hover:border-blue-500 focus:outline-none bg-white';
+        btn.setAttribute('role', 'radio');
+        btn.setAttribute('aria-checked', 'false');
+        btn.dataset.pack = p.id;
+        btn.innerHTML = `
+          <div class="flex items-start justify-between">
+            <div>
+              <div class="font-semibold">${p.name}</div>
+              <div class="text-xs text-slate-500">Instant delivery*</div>
+            </div>
+            <div class="text-right">
+              <div class="text-lg font-bold">${formatINR(p.price)}</div>
+              <div class="text-xs text-slate-500">≈ ₹${Math.round(p.price / p.amount)}/dia</div>
+            </div>
+          </div>`;
+        btn.addEventListener('click', () => selectPack(p.id));
+        wrap.appendChild(btn);
+      });
+    }
+
+    function selectPack(id) {
+      selectedPack = PACKS.find(p => p.id === id) || null;
+      document.querySelectorAll('.option-card').forEach(el => el.setAttribute('aria-checked', 'false'));
+      const chosen = document.querySelector(`.option-card[data-pack="${id}"]`);
+      if (chosen) chosen.setAttribute('aria-checked', 'true');
+      updateSummary();
+    }
+
+    function renderPayments() {
+      document.querySelectorAll('.payment-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.payment-btn').forEach(b => b.classList.remove('ring-2','ring-blue-500','border-blue-500'));
+          btn.classList.add('ring-2','ring-blue-500','border-blue-500');
+          selectedPayment = btn.dataset.method;
+        });
+      });
+    }
+
+    function updateSummary() {
+      const packEl = document.getElementById('summaryPack');
+      const totalEl = document.getElementById('summaryTotal');
+      if (selectedPack) {
+        packEl.textContent = `${selectedPack.name}`;
+        totalEl.textContent = formatINR(selectedPack.price);
+      } else {
+        packEl.textContent = '—';
+        totalEl.textContent = formatINR(0);
+      }
+    }
+
+    function validateForm() {
+      const playerId = document.getElementById('playerId').value.trim();
+      const serverId = document.getElementById('serverId').value.trim();
+      if (!playerId || !serverId) { showToast('Enter Player ID and Server.'); return false; }
+      if (!/^\d{5,}$/.test(playerId)) { showToast('Player ID should be numeric (min 5 digits).'); return false; }
+      if (!/^\d{1,5}$/.test(serverId)) { showToast('Server ID should be 1–5 digits.'); return false; }
+      if (!selectedPack) { showToast('Select a diamond pack.'); return false; }
+      if (!selectedPayment) { showToast('Choose a payment method.'); return false; }
+      return true;
+    }
+
+    function fakeCheckout() {
+      if (!validateForm()) return;
+      const payload = {
+        game: 'MLBB',
+        playerId: document.getElementById('playerId').value.trim(),
+        serverId: document.getElementById('serverId').value.trim(),
+        contact: document.getElementById('contact').value.trim(),
+        pack: selectedPack,
+        payment: selectedPayment,
+        amount: selectedPack.price,
+        currency: 'INR'
+      };
+      console.log('Checkout payload (demo):', payload);
+      showToast('✅ Demo checkout created! Open console to see payload.');
+      // In production: send payload to your backend → create order → redirect to payment gateway
+    }
+
+    document.getElementById('checkoutBtn').addEventListener('click', fakeCheckout);
+
+    // Init
+    renderPacks();
+    renderPayments();
+    updateSummary();
+  </script></body>
+  </html>
